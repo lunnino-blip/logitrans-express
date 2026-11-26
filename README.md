@@ -1,1 +1,1 @@
-﻿# Sistema Web de Control de Rutas y Transporte de Carga - TransTunja (LogiTrans Express)
+﻿# Sistema Web de Control de Rutas y Transporte de Carga - LogiTrans Express
