@@ -1,0 +1,14 @@
+﻿# Dependencias de Composer (Prohibido subir)
+vendor/
+**/vendor/
+composer.lock
+**/composer.lock
+
+# Variables de entorno y credenciales
+.env
+**/.env
+
+# Archivos del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
