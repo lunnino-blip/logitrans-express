@@ -1,0 +1,19 @@
+@baseUrl = http://127.0.0.1:8001
+
+### 1. Iniciar sesión (Login exitoso)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "admin123"
+}
+
+### 2. Validar token de sesión activa
+# Reemplaza TU_TOKEN_AQUI con el token devuelto en el login
+GET {{baseUrl}}/validar
+Authorization: Bearer TU_TOKEN_AQUI
+
+### 3. Cerrar sesión (Logout)
+POST {{baseUrl}}/logout
+Authorization: Bearer TU_TOKEN_AQUI
