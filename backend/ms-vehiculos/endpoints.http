@@ -1,0 +1,37 @@
+@baseUrl = http://127.0.0.1:8003
+@token = REEMPLAZAR_CON_TOKEN_DE_LOGIN
+
+### 1. Listar todos los vehículos
+GET {{baseUrl}}/vehiculos
+Authorization: Bearer {{token}}
+
+### 2. Obtener vehículo por ID
+GET {{baseUrl}}/vehiculos/1
+Authorization: Bearer {{token}}
+
+### 3. Registrar nuevo vehículo
+POST {{baseUrl}}/vehiculos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "placa": "TTX-458",
+    "marca": "Chevrolet",
+    "modelo": "NQR 2024",
+    "capacidad_carga": "5.5 Toneladas",
+    "tipo_vehiculo": "Camión Furgón",
+    "estado": "disponible"
+}
+
+### 4. Actualizar vehículo
+PUT {{baseUrl}}/vehiculos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "estado": "en_ruta"
+}
+
+### 5. Eliminar vehículo
+DELETE {{baseUrl}}/vehiculos/1
+Authorization: Bearer {{token}}
