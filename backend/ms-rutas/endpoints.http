@@ -1,0 +1,39 @@
+@baseUrl = http://127.0.0.1:8004
+@token = REEMPLAZAR_CON_TOKEN_DE_LOGIN
+
+### 1. Listar rutas
+GET {{baseUrl}}/rutas
+Authorization: Bearer {{token}}
+
+### 2. Crear nueva ruta
+POST {{baseUrl}}/rutas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombre_ruta": "Corredor Boyacá - Bogotá",
+    "origen": "Tunja",
+    "destino": "Bogotá D.C.",
+    "distancia_km": 138.5,
+    "tiempo_estimado": "2h 30m",
+    "estado": "activa"
+}
+
+### 3. Listar programaciones de viajes
+GET {{baseUrl}}/programaciones
+Authorization: Bearer {{token}}
+
+### 4. Programar nuevo viaje
+POST {{baseUrl}}/programaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "ruta_id": 1,
+    "conductor_id": 1,
+    "vehiculo_id": 2,
+    "fecha_salida": "2026-12-01",
+    "hora_salida": "06:30:00",
+    "carga_descripcion": "Insumos agrícolas y papa",
+    "estado": "programado"
+}
