@@ -1,0 +1,37 @@
+@baseUrl = http://127.0.0.1:8005
+@token = REEMPLAZAR_CON_TOKEN_DE_LOGIN
+
+### 1. Listar todos los seguimientos de viajes
+GET {{baseUrl}}/seguimientos
+Authorization: Bearer {{token}}
+
+### 2. Obtener seguimiento por ID
+GET {{baseUrl}}/seguimientos/1
+Authorization: Bearer {{token}}
+
+### 3. Registrar nuevo evento de seguimiento
+POST {{baseUrl}}/seguimientos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "programacion_viaje_id": 1,
+    "fecha": "2026-12-01",
+    "hora": "14:15:00",
+    "estado": "en_transito",
+    "novedad": "Paso por peaje Albarracín sin novedad"
+}
+
+### 4. Actualizar estado de seguimiento
+PUT {{baseUrl}}/seguimientos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "estado": "finalizado",
+    "novedad": "Entrega completada en destino"
+}
+
+### 5. Eliminar seguimiento
+DELETE {{baseUrl}}/seguimientos/1
+Authorization: Bearer {{token}}
