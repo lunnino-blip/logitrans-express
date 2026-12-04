@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | LogiTrans Express</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-body">
+    <div class="login-wrapper">
+        <div class="login-visual">
+            <div>
+                <div class="login-visual-brand">
+                    <span class="brand-badge">LT</span>
+                    <div>
+                        <strong>LogiTrans Express</strong><br>
+                        <small style="opacity: 0.8;">Transporte Seguro, Siempre</small>
+                    </div>
+                </div>
+                <h2>Tu operación, en movimiento</h2>
+                <p>Controla rutas, vehículos, conductores y seguimiento operativo de carga en tiempo real.</p>
+            </div>
+            <img src="assets/bus.png" alt="Flota LogiTrans Express" class="login-bus-preview" onerror="this.style.display='none'">
+        </div>
+
+        <div class="login-card">
+            <h1>Bienvenido de nuevo</h1>
+            <p class="login-subtitle">Ingresa tu usuario o correo electrónico para acceder al panel operativo.</p>
+
+            <div id="login-alert" class="alert"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="usuario">Usuario o Correo Electrónico</label>
+                    <input type="text" id="usuario" placeholder="Ej. admin o correo@logitrans.com" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" id="btn-login" class="btn btn-primary btn-block" style="margin-top: 8px;">
+                    Iniciar Sesión
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
