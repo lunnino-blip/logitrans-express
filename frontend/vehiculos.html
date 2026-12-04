@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehículos | LogiTrans Express</title>
+    <link rel="stylesheet" href="css/styles.css?v=6">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Menú Lateral Izquierdo -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-mark">LogiTrans</div>
+                <div class="sidebar-brand-sub">Express · Control de Carga</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3V10.5Z"/></svg>
+                    </span>
+                    <span class="nav-link-text">Inicio</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="rutas.html#programacion" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v2m8-2v2"/><circle cx="8" cy="14" r="1" fill="#FFFFFF"/><circle cx="16" cy="14" r="1" fill="#FFFFFF"/></svg>
+                    </span>
+                    <span class="nav-link-text">Viajes</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="rutas.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    </span>
+                    <span class="nav-link-text">Rutas</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="conductores.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14c2.8 0 5 1.7 5 4.5"/></svg>
+                    </span>
+                    <span class="nav-link-text">Conductores</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="vehiculos.html" class="nav-link active">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+                    </span>
+                    <span class="nav-link-text">Vehículos</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="viajes.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M4 19h16M6 16V9m6 7V5m6 11v-4"/></svg>
+                    </span>
+                    <span class="nav-link-text">Seguimiento</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+            </nav>
+
+            <!-- Bus del menú con degradado integrado -->
+            <div class="sidebar-bottom-art">
+                <div class="sidebar-bus-stage">
+                    <img src="assets/bus_menu.png" alt="Bus LogiTrans Express" style="width:100%; height:145px; object-fit:cover; display:block;">
+                </div>
+                <div class="sidebar-footer-actions">
+                    <div class="sidebar-motto">
+                        TRANSPORTE SEGURO,<br>
+                        <span class="motto-line">SIEMPRE</span>
+                    </div>
+                    <button id="btn-logout" class="btn btn-sm btn-block" style="background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);">
+                        Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>
+                        <span class="module-title-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+                        </span>
+                        Administración de Vehículos
+                    </h1>
+                    <p>Gestiona la flota de transporte, capacidad de carga y disponibilidad operativa.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="user-display-name" style="font-size: 13px; font-weight: 600;">Operador</span>
+                    <div class="topbar-divider"></div>
+                    <div class="user-avatar" id="user-avatar-initials">LT</div>
+                </div>
+            </header>
+
+            <div id="vehiculos-alert" class="alert"></div>
+
+            <!-- Formulario Crear / Editar Vehículo -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-title-accent">
+                        <h2 id="form-vehiculo-titulo">Registrar Nuevo Vehículo</h2>
+                    </div>
+                    <button type="button" id="btn-cancelar-edicion" class="btn btn-secondary btn-sm" style="display: none;">
+                        Cancelar edición
+                    </button>
+                </div>
+
+                <form id="form-vehiculo">
+                    <input type="hidden" id="vehiculo-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="placa">Placa *</label>
+                            <input type="text" id="placa" placeholder="Ej. WXZ-458" style="text-transform: uppercase;" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipo_vehiculo">Tipo de Vehículo *</label>
+                            <select id="tipo_vehiculo" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Camión Rígido">Camión Rígido</option>
+                                <option value="Tractocamión">Tractocamión</option>
+                                <option value="Furgón de Carga">Furgón de Carga</option>
+                                <option value="Bus Intermunicipal">Bus Intermunicipal</option>
+                                <option value="Volqueta">Volqueta</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="capacidad_carga">Capacidad de Carga (Ton) *</label>
+                            <input type="number" id="capacidad_carga" step="0.1" min="0.1" placeholder="Ej. 12.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marca">Marca *</label>
+                            <input type="text" id="marca" placeholder="Ej. Kenworth / Chevrolet" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modelo">Modelo (Año) *</label>
+                            <input type="text" id="modelo" placeholder="Ej. 2024" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estado">Estado Operativo *</label>
+                            <select id="estado" required>
+                                <option value="disponible">Disponible</option>
+                                <option value="en_ruta">En ruta</option>
+                                <option value="mantenimiento">Mantenimiento</option>
+                                <option value="inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="submit" id="btn-guardar-vehiculo" class="btn btn-primary">
+                            Guardar Vehículo
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filtros y Listado de Flota -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-title-accent">
+                        <h2>Flota Registrada</h2>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <input type="text" id="filtro-placa" placeholder="Buscar por placa o marca..." style="min-width: 210px;">
+                        <select id="filtro-tipo">
+                            <option value="">Todos los tipos</option>
+                            <option value="Camión Rígido">Camión Rígido</option>
+                            <option value="Tractocamión">Tractocamión</option>
+                            <option value="Furgón de Carga">Furgón de Carga</option>
+                            <option value="Bus Intermunicipal">Bus Intermunicipal</option>
+                            <option value="Volqueta">Volqueta</option>
+                        </select>
+                        <select id="filtro-estado">
+                            <option value="">Todos los estados</option>
+                            <option value="disponible">Disponible</option>
+                            <option value="en_ruta">En ruta</option>
+                            <option value="mantenimiento">Mantenimiento</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                        <button type="button" id="btn-limpiar-filtros" class="btn btn-outline btn-sm">Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Tipo</th>
+                                <th>Marca / Modelo</th>
+                                <th>Capacidad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-vehiculos">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--ink-muted);">
+                                    Cargando flota de vehículos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/vehiculos.js"></script>
+</body>
+</html>
