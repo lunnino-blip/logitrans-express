@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Viajes | LogiTrans Express</title>
+    <link rel="stylesheet" href="css/styles.css?v=6">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Menú Lateral Izquierdo -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-mark">LogiTrans</div>
+                <div class="sidebar-brand-sub">Express · Control de Carga</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3V10.5Z"/></svg>
+                    </span>
+                    <span class="nav-link-text">Inicio</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="rutas.html#programacion" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v2m8-2v2"/><circle cx="8" cy="14" r="1" fill="#FFFFFF"/><circle cx="16" cy="14" r="1" fill="#FFFFFF"/></svg>
+                    </span>
+                    <span class="nav-link-text">Viajes</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="rutas.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    </span>
+                    <span class="nav-link-text">Rutas</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="conductores.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14c2.8 0 5 1.7 5 4.5"/></svg>
+                    </span>
+                    <span class="nav-link-text">Conductores</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="vehiculos.html" class="nav-link">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+                    </span>
+                    <span class="nav-link-text">Vehículos</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+                <a href="viajes.html" class="nav-link active">
+                    <span class="nav-link-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M4 19h16M6 16V9m6 7V5m6 11v-4"/></svg>
+                    </span>
+                    <span class="nav-link-text">Seguimiento</span>
+                    <span class="nav-link-arrow">&rsaquo;</span>
+                </a>
+            </nav>
+
+            <!-- Bus del menú con degradado integrado -->
+            <div class="sidebar-bottom-art">
+                <div class="sidebar-bus-stage">
+                    <img src="assets/bus_menu.png" alt="Bus LogiTrans Express" style="width:100%; height:145px; object-fit:cover; display:block;">
+                </div>
+                <div class="sidebar-footer-actions">
+                    <div class="sidebar-motto">
+                        TRANSPORTE SEGURO,<br>
+                        <span class="motto-line">SIEMPRE</span>
+                    </div>
+                    <button id="btn-logout" class="btn btn-sm btn-block" style="background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);">
+                        Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>
+                        <span class="module-title-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M4 19h16M6 16V9m6 7V5m6 11v-4"/></svg>
+                        </span>
+                        Control Operativo y Seguimiento de Viajes
+                    </h1>
+                    <p>Inicia viajes programados, actualiza estados en ruta, registra novedades y finaliza operaciones.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="user-display-name" style="font-size: 13px; font-weight: 600;">Operador</span>
+                    <div class="topbar-divider"></div>
+                    <div class="user-avatar" id="user-avatar-initials">LT</div>
+                </div>
+            </header>
+
+            <div id="viajes-alert" class="alert"></div>
+
+            <!-- SECCIÓN 1: CONTROL OPERATIVO Y REGISTRO DE NOVEDADES -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-title-accent">
+                        <h2>Bitácora Operativa y Novedades</h2>
+                    </div>
+                </div>
+
+                <form id="form-seguimiento">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="seg_programacion_id">Viaje Programado *</label>
+                            <select id="seg_programacion_id" required>
+                                <option value="">Seleccione un viaje programado...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seg_estado">Estado del Viaje *</label>
+                            <select id="seg_estado" required>
+                                <option value="en_transito">En tránsito (Iniciar / Continuar)</option>
+                                <option value="retrasado">Retrasado</option>
+                                <option value="finalizado">Finalizado (Completar viaje)</option>
+                                <option value="cancelado">Cancelado</option>
+                                <option value="programado">Programado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seg_tipo_novedad">Tipo de Novedad / Evento *</label>
+                            <select id="seg_tipo_novedad" required>
+                                <option value="Inicio de viaje">Inicio de viaje</option>
+                                <option value="Reporte en ruta">Reporte normal en ruta</option>
+                                <option value="Retraso">Retraso en carretera</option>
+                                <option value="Incidente">Incidente operativo</option>
+                                <option value="Cambio operativo">Cambio operativo</option>
+                                <option value="Finalización de viaje">Finalización de viaje</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seg_ubicacion">Ubicación / Punto de Control</label>
+                            <input type="text" id="seg_ubicacion" placeholder="Ej. Peaje Albarracín / Km 45">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="seg_observaciones">Observaciones y Detalle de la Novedad *</label>
+                            <input type="text" id="seg_observaciones" placeholder="Ej. Salida puntual sin novedad / Tráfico pesado por obras en vía" required>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+                        <button type="button" id="btn-iniciar-rapido" class="btn btn-outline">
+                            Iniciar Viaje Seleccionado
+                        </button>
+                        <button type="button" id="btn-finalizar-rapido" class="btn btn-secondary">
+                            Finalizar Viaje
+                        </button>
+                        <button type="submit" id="btn-registrar-seguimiento" class="btn btn-primary">
+                            Registrar Seguimiento
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SECCIÓN 2: HISTORIAL DE SEGUIMIENTO Y NOVEDADES -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-title-accent">
+                        <h2>Historial de Seguimiento y Novedades</h2>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <select id="filtro-seg-programacion" style="min-width: 220px;">
+                            <option value="">Todos los viajes</option>
+                        </select>
+                        <select id="filtro-seg-estado">
+                            <option value="">Todos los estados</option>
+                            <option value="programado">Programado</option>
+                            <option value="en_transito">En tránsito</option>
+                            <option value="retrasado">Retrasado</option>
+                            <option value="finalizado">Finalizado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                        <button type="button" id="btn-limpiar-seg" class="btn btn-outline btn-sm">Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Viaje / Ruta</th>
+                                <th>Tipo Novedad</th>
+                                <th>Ubicación</th>
+                                <th>Observaciones</th>
+                                <th>Estado</th>
+                                <th>Fecha / Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-seguimientos">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--ink-muted);">
+                                    Cargando historial de seguimiento...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/viajes.js"></script>
+</body>
+</html>
