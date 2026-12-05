@@ -1,0 +1,38 @@
+@baseUrl = http://127.0.0.1:8002
+@token = REEMPLAZAR_CON_TOKEN_DE_LOGIN
+
+### 1. Listar todos los conductores
+GET {{baseUrl}}/conductores
+Authorization: Bearer {{token}}
+
+### 2. Obtener conductor por ID
+GET {{baseUrl}}/conductores/1
+Authorization: Bearer {{token}}
+
+### 3. Crear nuevo conductor
+POST {{baseUrl}}/conductores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombre": "Carlos Andrés Mejía",
+    "documento": "1049632580",
+    "licencia": "LIC-987654",
+    "categoria_licencia": "C2",
+    "telefono": "3104567890",
+    "estado": "activo"
+}
+
+### 4. Actualizar conductor
+PUT {{baseUrl}}/conductores/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "telefono": "3209998877",
+    "estado": "activo"
+}
+
+### 5. Eliminar conductor
+DELETE {{baseUrl}}/conductores/1
+Authorization: Bearer {{token}}
